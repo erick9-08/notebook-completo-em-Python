@@ -1,0 +1,59 @@
+# ETL Lab - Portfólio Python
+# Autor: Seu Nome
+# Data: 31/12/2025
+
+# -------------------------------
+# IMPORTAÇÃO DE BIBLIOTECAS
+# -------------------------------
+import pandas as pd
+
+# -------------------------------
+# ALTERNATIVA 1: Lista Python
+# -------------------------------
+# Extração
+usuarios_lista = [
+    {"Nome": "Ana Silva", "Conta": "12345", "Cartao": "9876"},
+    {"Nome": "Bruno Souza", "Conta": "23456", "Cartao": "8765"},
+    {"Nome": "Carla Lima", "Conta": "34567", "Cartao": "7654"}
+]
+
+# Transformação
+mensagens_lista = []
+for usuario in usuarios_lista:
+    nome = usuario["Nome"]
+    conta = usuario["Conta"]
+    cartao = usuario["Cartao"]
+    mensagem = f"Olá {nome}, sua conta {conta} e cartão {cartao} estão ativos!"
+    mensagens_lista.append({"Nome": nome, "Mensagem": mensagem})
+
+# Carregamento
+df_mensagens_lista = pd.DataFrame(mensagens_lista)
+df_mensagens_lista.to_csv("mensagens_geradas_lista.csv", index=False)
+print("CSV gerado com a lista Python: mensagens_geradas_lista.csv")
+print(df_mensagens_lista)
+print("\n" + "="*50 + "\n")
+
+# -------------------------------
+# ALTERNATIVA 2: Arquivo CSV
+# -------------------------------
+# Suponha que você tenha um CSV chamado 'usuarios.csv' com colunas: Nome, Conta, Cartao
+# Exemplo de criação do CSV de entrada (apenas para teste)
+usuarios_csv = pd.DataFrame({
+    "Nome": ["Daniel Costa", "Elisa Martins", "Fernando Rocha"],
+    "Conta": ["45678", "56789", "67890"],
+    "Cartao": ["6543", "5432", "4321"]
+})
+usuarios_csv.to_csv("usuarios.csv", index=False)
+
+# Extração
+usuarios = pd.read_csv("usuarios.csv")
+
+# Transformação
+usuarios["Mensagem"] = usuarios.apply(
+    lambda row: f"Olá {row['Nome']}, sua conta {row['Conta']} e cartão {row['Cartao']} estão ativos!", axis=1
+)
+
+# Carregamento
+usuarios[["Nome", "Mensagem"]].to_csv("mensagens_geradas_csv.csv", index=False)
+print("CSV gerado a partir do arquivo CSV: mensagens_geradas_csv.csv")
+print(usuarios[["Nome", "Mensagem"]])
